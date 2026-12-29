@@ -3251,3 +3251,1397 @@ footer {
     max-height: 92% !important;
   }
 }
+
+#about,
+#skills,
+#cybersecurity {
+  padding-block: clamp(60px, 7vw, 88px);
+}
+
+#about .section-heading,
+#skills .section-heading,
+#cybersecurity .section-heading {
+  margin-bottom: clamp(30px, 4vw, 44px);
+}
+
+#about .two-column-copy {
+  gap: clamp(32px, 6vw, 78px);
+}
+
+#about .body-copy {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+#about .body-copy p:last-child {
+  margin-bottom: 0;
+}
+
+#about .micro-grid {
+  margin-top: 42px;
+}
+
+#about .micro-grid article {
+  min-height: 105px;
+  align-content: start;
+}
+
+#skills .skill-row {
+  grid-template-columns: 28px minmax(146px, 0.9fr) minmax(150px, 1fr) minmax(200px, 1.3fr);
+  gap: 18px;
+  align-items: start;
+  padding: 24px 0;
+}
+
+#skills .skill-title {
+  align-items: center;
+}
+
+#skills .skill-title svg {
+  flex-shrink: 0;
+}
+
+#skills .skill-title h3 {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#skills .skill-row > p {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+#skills .skill-tools,
+#cybersecurity .skill-tools {
+  min-width: 0;
+  align-content: start;
+  gap: 7px;
+}
+
+#skills .skill-tools span,
+#cybersecurity .skill-tools span {
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+
+#cybersecurity .cyber-carousel-kicker {
+  margin-bottom: 20px;
+  font-size: 10px;
+  color: #686861;
+}
+
+#cybersecurity .cyber-copy-viewport {
+  height: auto;
+  min-height: 315px;
+  overflow: visible;
+}
+
+#cybersecurity .cyber-dynamic-copy {
+  position: relative;
+  inset: auto;
+}
+
+#cybersecurity .cyber-carousel-description {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 14px;
+}
+
+.cyber-skill-evidence {
+  margin-top: 20px;
+  display: grid;
+  gap: 9px;
+}
+
+.cyber-evidence-label {
+  color: #686861;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cyber-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+#cybersecurity .cyber-carousel-progress {
+  margin-top: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#cybersecurity .cyber-carousel-progress button {
+  width: 27px;
+  height: 24px;
+  padding: 8px 0;
+}
+
+.cyber-autoplay-button {
+  flex: 0 0 auto;
+  color: #62625d;
+  font: inherit;
+  font-size: 10px;
+  padding: 7px 10px;
+  background: transparent;
+  border: 1px solid #d8d8d2;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cyber-autoplay-button:hover,
+.cyber-autoplay-button[aria-pressed="true"] {
+  color: #111;
+  border-color: #111;
+}
+
+#cybersecurity .cyber-tool-tabs {
+  margin-top: 16px;
+}
+
+#cybersecurity .cyber-tool-tabs button {
+  font-size: 11px;
+  padding: 7px 10px;
+}
+
+#cybersecurity button:focus-visible,
+.security-project-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.security-projects {
+  max-width: 1040px;
+  margin: 32px auto 0;
+}
+
+.security-projects h3 {
+  margin: 0 0 14px;
+  color: #555550;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.security-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #deded9;
+}
+
+.security-project-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 12px;
+  padding: 18px 16px;
+  border-right: 1px solid #deded9;
+  color: inherit;
+  text-decoration: none;
+}
+
+.security-project-link:first-child {
+  padding-left: 0;
+}
+
+.security-project-link:last-child {
+  border-right: 0;
+}
+
+.security-project-link strong,
+.security-project-link span {
+  display: block;
+}
+
+.security-project-link strong {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.security-project-link span {
+  margin-top: 6px;
+  color: #6d6d66;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.security-project-link svg {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.security-project-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+[data-theme="dark"] #skills .skill-tools span,
+[data-theme="dark"] #cybersecurity .skill-tools span {
+  color: #d0d3d9;
+  border-color: #343b47;
+}
+
+[data-theme="dark"] #cybersecurity .cyber-carousel-kicker,
+[data-theme="dark"] .cyber-evidence-label,
+[data-theme="dark"] .security-projects h3,
+[data-theme="dark"] .security-project-link span {
+  color: #aeb3bf;
+}
+
+[data-theme="dark"] .cyber-autoplay-button {
+  color: #c3c7d0;
+  border-color: #343b47;
+}
+
+[data-theme="dark"] .cyber-autoplay-button:hover,
+[data-theme="dark"] .cyber-autoplay-button[aria-pressed="true"] {
+  color: #f1f1ed;
+  border-color: #f1f1ed;
+}
+
+[data-theme="dark"] .security-projects-grid,
+[data-theme="dark"] .security-project-link {
+  border-color: #272b34;
+}
+
+@media (max-width: 1150px) {
+  #skills .skill-row {
+    grid-template-columns: 26px minmax(132px, 0.8fr) minmax(0, 1.5fr);
+    gap: 10px 16px;
+  }
+
+  #skills .skill-tools {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 960px) {
+  #cybersecurity .cyber-copy-viewport {
+    min-height: 245px;
+  }
+}
+
+@media (max-width: 720px) {
+  #about .two-column-copy {
+    gap: 24px;
+  }
+
+  #about .micro-grid {
+    margin-top: 32px;
+  }
+
+  #skills .skill-row {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 21px 0;
+  }
+
+  #skills .skill-title,
+  #skills .skill-row > p,
+  #skills .skill-tools {
+    grid-column: 2;
+  }
+
+  #cybersecurity .cyber-copy-viewport {
+    min-height: 290px;
+  }
+
+  .security-projects {
+    margin-top: 26px;
+  }
+
+  .security-projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .security-project-link,
+  .security-project-link:first-child {
+    padding: 15px 0;
+    border-right: 0;
+    border-bottom: 1px solid #deded9;
+  }
+
+  .security-project-link:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  #cybersecurity .cyber-copy-viewport {
+    min-height: 315px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-project-link svg {
+    transition: none;
+  }
+}
+
+.tech-stack-showcase,
+.achievement-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.tech-category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #deded9;
+}
+
+.tech-category-tabs button {
+  border: 1px solid #d7d7d1;
+  background: transparent;
+  color: #676760;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 8px 13px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.tech-category-tabs button:hover,
+.tech-category-tabs button.is-selected {
+  color: #111;
+  border-color: #111;
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.tech-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px 0;
+}
+
+.tech-logo-tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 100px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 6px;
+  border: 1px solid #deded9;
+  border-radius: 9px;
+  background: transparent;
+  color: #6c6c65;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.tech-logo-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: #444440;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.tech-logo-mark svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.tech-logo-name {
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+  color: inherit;
+  font-size: 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tech-logo-tile:hover,
+.tech-logo-tile.is-selected {
+  transform: translateY(-2px);
+  border-color: #a6a69e;
+  color: #222;
+  background: rgba(0, 0, 0, 0.025);
+}
+
+.tech-logo-tile:hover .tech-logo-mark,
+.tech-logo-tile.is-selected .tech-logo-mark {
+  color: var(--logo-brand);
+  transform: scale(1.08);
+}
+
+.tech-logo-tile.is-selected::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--logo-brand);
+  transform: translateX(-50%);
+}
+
+.tech-category-tabs button:focus-visible,
+.tech-logo-tile:focus-visible,
+.security-evidence-preview:focus-visible,
+.achievement-preview:focus-visible,
+.achievement-original-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.tech-selected-detail {
+  display: grid;
+  grid-template-columns: minmax(120px, .8fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: center;
+  min-height: 94px;
+  padding: 18px 0;
+  border-block: 1px solid #deded9;
+}
+
+.tech-detail-category,
+.security-tool-kicker,
+.engineering-focus > span {
+  display: block;
+  color: #71716a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.tech-selected-detail h3 {
+  margin: 5px 0 0;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.tech-selected-detail p {
+  margin: 0;
+  color: #5f5f5a;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.engineering-focus {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-top: 16px;
+}
+
+.engineering-focus > span {
+  padding-block: 4px;
+  flex-shrink: 0;
+}
+
+.engineering-focus > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+
+.engineering-focus > div span {
+  color: #6a6a64;
+  font-size: 11px;
+  line-height: 1.6;
+  border-left: 1px solid #d7d7d1;
+  padding: 3px 0 3px 10px;
+}
+
+.security-logo-grid {
+  border-top: 1px solid #deded9;
+}
+
+.security-tool-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 44px);
+  padding: 20px 0;
+  border-block: 1px solid #deded9;
+}
+
+.security-tool-copy {
+  min-width: 0;
+}
+
+.security-tool-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.security-tool-status {
+  border: 1px solid #d7d7d1;
+  border-radius: 99px;
+  font-size: 10px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.security-tool-copy h3 {
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin: 10px 0 0;
+}
+
+.security-tool-use {
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #686861;
+  margin: 10px 0 0;
+}
+
+.security-tool-description {
+  font-family: Inter, system-ui, sans-serif;
+  color: #5f5f5a;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 12px 0 0;
+}
+
+.security-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.security-detail-tags span {
+  border: 1px solid #d8d8d2;
+  border-radius: 99px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #65655f;
+  padding: 5px 8px;
+}
+
+.security-evidence-preview {
+  position: relative;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #d8d8d2;
+  border-radius: 8px;
+  background: #eaeae5;
+  color: #4e4e49;
+  text-decoration: none;
+}
+
+.security-evidence-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 200ms ease;
+}
+
+.security-evidence-preview:hover img {
+  transform: scale(1.025);
+}
+
+.security-evidence-caption {
+  display: flex;
+  position: absolute;
+  inset: auto 0 0 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  color: #fff;
+  background: rgba(9, 11, 15, .85);
+  font-size: 10px;
+}
+
+.security-evidence-fallback {
+  display: none;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  font-size: 11px;
+}
+
+#achievements {
+  padding-block: clamp(60px, 7vw, 88px);
+}
+
+#achievements .section-heading {
+  margin-bottom: clamp(30px, 4vw, 44px);
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.achievement-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fbfbf8;
+  border: 1px solid #deded9;
+  border-radius: 10px;
+}
+
+.achievement-preview {
+  display: block;
+  aspect-ratio: 16 / 10;
+  padding: 10px;
+  background: #eeeee9;
+  overflow: hidden;
+}
+
+.achievement-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+  transition: transform 220ms ease;
+}
+
+.achievement-preview:hover img {
+  transform: scale(1.025);
+}
+
+.achievement-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 17px 18px;
+  gap: 9px;
+}
+
+.achievement-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  width: 100%;
+  color: #666660;
+  font-size: 10px;
+}
+
+.achievement-meta > span {
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  border: 1px solid #deded9;
+  border-radius: 99px;
+  padding: 4px 8px;
+}
+
+.achievement-copy h3 {
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.achievement-copy p {
+  font-family: Inter, system-ui, sans-serif;
+  color: #686861;
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.achievement-copy .achievement-note {
+  color: #72726b;
+  font-size: 11px;
+}
+
+.achievement-original-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 11px;
+}
+
+[data-theme="dark"] .tech-category-tabs,
+[data-theme="dark"] .tech-logo-tile,
+[data-theme="dark"] .tech-selected-detail,
+[data-theme="dark"] .security-logo-grid,
+[data-theme="dark"] .security-tool-detail,
+[data-theme="dark"] .security-tool-status,
+[data-theme="dark"] .security-detail-tags span,
+[data-theme="dark"] .security-evidence-preview,
+[data-theme="dark"] .achievement-card,
+[data-theme="dark"] .achievement-meta > span {
+  border-color: #2a303b;
+}
+
+[data-theme="dark"] .tech-category-tabs button {
+  border-color: #333944;
+  color: #afb3bd;
+}
+
+[data-theme="dark"] .tech-category-tabs button:hover,
+[data-theme="dark"] .tech-category-tabs button.is-selected {
+  border-color: #a9aeb8;
+  color: #f1f1ed;
+  background: rgba(255, 255, 255, .035);
+}
+
+[data-theme="dark"] .tech-logo-tile {
+  color: #aeb3bd;
+}
+
+[data-theme="dark"] .tech-logo-mark {
+  color: #c3c7cf;
+}
+
+[data-theme="dark"] .tech-logo-tile:hover,
+[data-theme="dark"] .tech-logo-tile.is-selected {
+  border-color: #727b8e;
+  color: #f1f1ed;
+  background: rgba(255, 255, 255, .035);
+}
+
+[data-theme="dark"] .tech-logo-tile:hover .tech-logo-mark,
+[data-theme="dark"] .tech-logo-tile.is-selected .tech-logo-mark {
+  color: var(--logo-brand-dark);
+}
+
+[data-theme="dark"] .tech-logo-tile.is-selected::after {
+  background: var(--logo-brand-dark);
+}
+
+[data-theme="dark"] .tech-detail-category,
+[data-theme="dark"] .security-tool-kicker,
+[data-theme="dark"] .security-tool-use,
+[data-theme="dark"] .security-detail-tags span,
+[data-theme="dark"] .tech-selected-detail p,
+[data-theme="dark"] .security-tool-description,
+[data-theme="dark"] .engineering-focus > span,
+[data-theme="dark"] .engineering-focus > div span,
+[data-theme="dark"] .achievement-meta,
+[data-theme="dark"] .achievement-copy p,
+[data-theme="dark"] .achievement-copy .achievement-note {
+  color: #b0b5c0;
+}
+
+[data-theme="dark"] .engineering-focus > div span {
+  border-color: #353b47;
+}
+
+[data-theme="dark"] .achievement-card {
+  background: #0e1118;
+}
+
+[data-theme="dark"] .achievement-preview,
+[data-theme="dark"] .security-evidence-preview {
+  background: #10141b;
+}
+
+@media (max-width: 720px) {
+  .tech-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tech-logo-tile {
+    min-height: 88px;
+    gap: 7px;
+    padding: 11px 4px;
+  }
+
+  .tech-logo-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tech-logo-mark svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .tech-category-tabs {
+    gap: 6px;
+  }
+
+  .tech-category-tabs button {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .tech-selected-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding-block: 14px;
+  }
+
+  .tech-selected-detail h3 {
+    font-size: 19px;
+  }
+
+  .security-tool-detail,
+  .achievement-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .security-evidence-preview {
+    aspect-ratio: 16 / 9;
+  }
+
+  .achievement-preview {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-category-tabs button,
+  .tech-logo-tile,
+  .tech-logo-mark,
+  .security-evidence-preview img,
+  .achievement-preview img {
+    transition: none;
+    transform: none;
+  }
+
+  .tech-logo-tile:hover,
+  .tech-logo-tile.is-selected,
+  .tech-logo-tile:hover .tech-logo-mark,
+  .tech-logo-tile.is-selected .tech-logo-mark,
+  .security-evidence-preview:hover img,
+  .achievement-preview:hover img {
+    transform: none;
+  }
+}
+
+.engineering-focus {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.engineering-focus > div {
+  justify-content: center;
+  align-items: center;
+}
+
+#cybersecurity .security-logo-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .engineering-focus {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .engineering-focus > div span:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  #cybersecurity .security-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+#cybersecurity .security-logo-grid .tech-logo-tile {
+  min-height: 90px;
+}
+
+.achievement-deck {
+  --deck-border: #d5d5cf;
+  --deck-muted: #6b6b65;
+  --deck-surface: #eeeee9;
+  --deck-text: #171717;
+  --deck-hover: #e7e7e1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-block: 12px 24px;
+  border-block: 1px solid var(--deck-border);
+}
+
+[data-theme="dark"] .achievement-deck {
+  --deck-border: #303540;
+  --deck-muted: #a4aab6;
+  --deck-surface: #11151d;
+  --deck-text: #f1f1ed;
+  --deck-hover: #202530;
+}
+
+.achievement-deck-visual {
+  min-width: 0;
+}
+
+.achievement-deck-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.47;
+  display: grid;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.achievement-deck-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1% 0 0;
+  background-image: radial-gradient(var(--deck-border) .8px, transparent .8px);
+  background-size: 10px 10px;
+  mask-image: linear-gradient(135deg, transparent 40%, #000 100%);
+  pointer-events: none;
+}
+
+.achievement-deck-front,
+.achievement-deck-back {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  padding: clamp(5px, .8vw, 10px);
+  border: 1px solid var(--deck-border);
+  border-radius: 7px;
+  background: var(--deck-surface);
+  color: var(--deck-text);
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 240ms ease;
+}
+
+.achievement-deck-front {
+  z-index: 2;
+  inset: 10% 13% 10% 1%;
+  transform: rotate(-3deg);
+  animation: achievement-deck-enter 360ms cubic-bezier(.2,.7,.2,1) backwards;
+  box-shadow: 0 10px 28px rgba(0,0,0,.14);
+}
+
+.achievement-deck-back {
+  z-index: 1;
+  inset: 9% 2% 13% 13%;
+  transform: rotate(6deg);
+  box-shadow: 0 10px 25px rgba(0,0,0,.12);
+}
+
+.achievement-deck-front img,
+.achievement-deck-back img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.achievement-deck-back img {
+  opacity: .6;
+}
+
+.achievement-deck-front:hover {
+  transform: rotate(0) translateY(-3px);
+  border-color: var(--deck-muted);
+}
+
+.achievement-deck-back:hover {
+  transform: rotate(8deg) translate(2%, -2%);
+  border-color: var(--deck-muted);
+}
+
+.achievement-deck-expand {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: 10px;
+  bottom: 10px;
+  width: 33px;
+  height: 33px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 50%;
+  background: rgba(10,12,17,.85);
+  color: #fff;
+}
+
+.achievement-deck-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.achievement-deck-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  color: var(--deck-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.achievement-deck-meta > span:first-child {
+  border: 1px solid var(--deck-border);
+  border-radius: 99px;
+  padding: 4px 9px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.achievement-deck-copy {
+  min-height: 186px;
+  animation: achievement-deck-copy-in 240ms ease both;
+}
+
+.achievement-deck-copy h3 {
+  color: var(--deck-text);
+  margin: 0 0 14px;
+  font-weight: 500;
+  font-size: clamp(21px, 2.65vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -.055em;
+  overflow-wrap: break-word;
+}
+
+.achievement-deck-copy p {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--deck-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.achievement-deck-copy .achievement-deck-note {
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.achievement-deck-original {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  margin-top: 17px;
+  background: transparent;
+  border: 1px solid var(--deck-border);
+  border-radius: 4px;
+  color: var(--deck-text);
+  font-size: 11px;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.achievement-deck-original:hover {
+  background: var(--deck-hover);
+  border-color: var(--deck-muted);
+}
+
+.achievement-deck-front:focus-visible,
+.achievement-deck-back:focus-visible,
+.achievement-deck-original:focus-visible,
+.achievement-pagination button:focus-visible {
+  outline: 2px solid var(--deck-text);
+  outline-offset: 4px;
+}
+
+.achievement-deck-back:focus-visible {
+  z-index: 3;
+}
+
+@keyframes achievement-deck-enter {
+  from {
+    opacity: .6;
+    transform: translateX(3%) rotate(1deg) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes achievement-deck-copy-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  #cybersecurity .security-logo-grid .tech-logo-tile {
+    min-height: 83px;
+  }
+
+  .achievement-deck {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 10px 18px;
+  }
+
+  .achievement-deck-stage {
+    aspect-ratio: 1.45;
+  }
+
+  .achievement-deck-info {
+    gap: 13px;
+    padding: 12px 0 0;
+  }
+
+  .achievement-deck-copy {
+    min-height: 0;
+  }
+
+  .achievement-deck-copy h3 {
+    font-size: clamp(23px, 5.6vw, 30px);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-deck-front,
+  .achievement-deck-back,
+  .achievement-deck-copy,
+  .achievement-deck-original,
+  .achievement-pagination button {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+.achievement-deck {
+  row-gap: 10px;
+}
+
+.achievement-pagination {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  align-items: center;
+  min-height: 32px;
+}
+
+.achievement-pagination button {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.achievement-pagination button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  background: #c4c4bc;
+  transition: background-color 180ms ease;
+}
+
+.achievement-pagination button.active::after,
+.achievement-pagination button:hover::after {
+  background: #171717;
+}
+
+[data-theme="dark"] .achievement-pagination button::after {
+  background: #555d6b;
+}
+
+[data-theme="dark"] .achievement-pagination button.active::after,
+[data-theme="dark"] .achievement-pagination button:hover::after {
+  background: #f0f0eb;
+}
+
+.engineering-focus {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px 16px;
+  padding: 19px 0 0;
+}
+
+.engineering-focus > span {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .075em;
+  padding: 0;
+}
+
+.engineering-focus > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+}
+
+.engineering-focus > div span,
+.engineering-focus > div span:first-child {
+  border: 1px solid #deded9;
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+[data-theme="dark"] .engineering-focus > div span,
+[data-theme="dark"] .engineering-focus > div span:first-child {
+  border-color: #353b47;
+}
+
+.tech-logo-mark .tool-brand-image {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.tech-logo-mark .tool-brand-image.is-round {
+  border-radius: 50%;
+}
+
+#cybersecurity .security-logo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#cybersecurity .security-logo-grid .tech-logo-tile {
+  --security-glow-color: var(--logo-brand);
+  flex: 0 0 calc((100% - 50px) / 6);
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 200ms ease;
+}
+
+[data-theme="dark"] #cybersecurity .security-logo-grid .tech-logo-tile {
+  --security-glow-color: var(--logo-brand-dark);
+}
+
+#cybersecurity .tech-logo-mark {
+  transition: color 180ms ease, transform 180ms ease, filter 200ms ease;
+}
+
+#cybersecurity .tool-brand-image {
+  filter: grayscale(1);
+  opacity: .82;
+  transition: filter 200ms ease, opacity 180ms ease;
+}
+
+[data-theme="dark"] #cybersecurity .tool-brand-image {
+  filter: grayscale(1) brightness(1.2);
+}
+
+#cybersecurity .tech-logo-tile:is(:hover, :focus-visible, .is-selected) {
+  border-color: var(--security-glow-color);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--security-glow-color) 20%, transparent);
+  background: color-mix(in srgb, var(--security-glow-color) 5%, transparent);
+}
+
+#cybersecurity .tech-logo-tile:is(:hover, :focus-visible, .is-selected) .tech-logo-mark {
+  color: var(--security-glow-color);
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--security-glow-color) 65%, transparent));
+}
+
+#cybersecurity .tech-logo-tile:is(:hover, :focus-visible, .is-selected) .tool-brand-image {
+  filter: none;
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .achievement-deck {
+    row-gap: 14px;
+  }
+
+  .achievement-pagination {
+    min-height: 30px;
+  }
+
+  .engineering-focus {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tech-logo-mark .tool-brand-image {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-pagination button::after {
+    transition: none;
+  }
+}
+
+
+@media (max-width: 720px) {
+  #cybersecurity .security-logo-grid .tech-logo-tile {
+    flex-basis: calc((100% - 16px) / 3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cybersecurity .security-logo-grid .tech-logo-tile,
+  #cybersecurity .tech-logo-mark,
+  #cybersecurity .tool-brand-image {
+    transition: none;
+  }
+}
+
+#cybersecurity .tech-selected-detail {
+  padding-inline: clamp(18px, 2.5vw, 32px);
+  align-items: center;
+}
+
+#cybersecurity .tech-selected-detail > div,
+#cybersecurity .tech-selected-detail > p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  #cybersecurity .tech-selected-detail {
+    padding-inline: 12px;
+  }
+}

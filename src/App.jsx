@@ -1,21 +1,18 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { supabase } from "./lib/supabase";
+import { brandIcons } from "./brandIcons";
 import {
   ArrowUpRight,
   Camera,
   ChevronLeft,
   ChevronRight,
   Code2,
-  Database,
   Download,
   ExternalLink,
   GraduationCap,
   Mail,
   Menu,
-  Server,
-  ShieldCheck,
-  Terminal,
   X,
   Moon,
   Sun,
@@ -25,39 +22,42 @@ import {
 const navigation = [
   ["Home", "#home"],
   ["About", "#about"],
-  ["Skills", "#skills"],
-  ["Project", "#project"],
-  ["Cybersecurity", "#cybersecurity"],
+  ["Tech Stack", "#skills"],
+  ["Projects", "#project"],
+  ["Cybersec & Networking", "#cybersecurity"],
+  ["Achievements", "#achievements"],
   ["Credentials", "#certifications"],
   ["Contact", "#contact"],
 ];
 
-const skills = [
-  [
-    "Frontend",
-    Code2,
-    "Responsive interfaces and accessible user experiences.",
-    ["HTML", "CSS", "JavaScript", "Bootstrap", "Responsive Design"],
-  ],
-  [
-    "Backend",
-    Server,
-    "Server-side logic, APIs, authentication, and RBAC.",
-    ["Laravel", "PHP", "REST APIs", "RBAC"],
-  ],
-  [
-    "Database",
-    Database,
-    "Relational modeling, querying, and structured data management.",
-    ["MySQL", "Database Design", "SQL", "Data Management"],
-  ],
-  [
-    "Security",
-    ShieldCheck,
-    "Secure coding, networking, and hands-on defensive learning.",
-    ["PicoCTF", "Web Security", "Networking", "Secure Coding", "Git"],
-  ],
+const techCategories = ["Frontend", "Backend", "Database & ORM", "Tools & Deployment", "All"];
+
+const techStack = [
+  { name: "React", slug: "react", category: "Frontend", description: "Component-based interfaces and interactive dashboards for web applications." },
+  { name: "Angular", slug: "angular", category: "Frontend", description: "Structured frontend development, forms, and API-connected interfaces." },
+  { name: "JavaScript", slug: "javascript", category: "Frontend", description: "Application logic, browser interactions, and dynamic user interfaces." },
+  { name: "HTML5", slug: "html5", category: "Frontend", description: "Semantic page structure and accessible web content." },
+  { name: "CSS", slug: "css", category: "Frontend", description: "Responsive layouts, typography, and interface styling." },
+  { name: "Bootstrap", slug: "bootstrap", category: "Frontend", description: "Responsive components and consistent interface layouts." },
+  { name: "Laravel", slug: "laravel", category: "Backend", description: "Full-stack web systems, authentication, and business workflows." },
+  { name: "PHP", slug: "php", category: "Backend", description: "Server-side application logic and database-driven web development." },
+  { name: "Node.js", slug: "nodedotjs", category: "Backend", description: "JavaScript-based backend development and API services." },
+  { name: "Express", slug: "express", category: "Backend", description: "RESTful routing, middleware, and backend integrations." },
+  { name: "Python", slug: "python", category: "Backend", description: "Backend services and security-focused automation projects." },
+  { name: "FastAPI", slug: "fastapi", category: "Backend", description: "REST APIs for security scanning and monitoring applications." },
+  { name: "MySQL", slug: "mysql", category: "Database & ORM", description: "Relational data storage for database-driven applications." },
+  { name: "PostgreSQL", slug: "postgresql", category: "Database & ORM", description: "Relational data modeling and structured application persistence." },
+  { name: "Supabase", slug: "supabase", category: "Database & ORM", description: "Database services, authentication, and application integration." },
+  { name: "Prisma", slug: "prisma", category: "Database & ORM", description: "Schema-based database access in Node.js applications." },
+  { name: "SQLAlchemy", slug: "sqlalchemy", category: "Database & ORM", description: "Python database integration and persistent application data." },
+  { name: "Git", slug: "git", category: "Tools & Deployment", description: "Source control, branches, and version management." },
+  { name: "GitHub", slug: "github", category: "Tools & Deployment", description: "Repository management, collaboration, and project documentation." },
+  { name: "Linux", slug: "linux", category: "Tools & Deployment", description: "Command-line development, networking, and security lab environments." },
+  { name: "Vercel", slug: "vercel", category: "Tools & Deployment", description: "Deployment and hosting for frontend web projects." },
 ];
+
+const engineeringFocus = ["SQL", "REST APIs", "RBAC", "JWT", "System Design", "Manual Testing"];
+const securityFocus = ["Ethical Hacking", "Vulnerability Assessment", "Web Security", "Network Security", "Secure Coding"];
 
 const projectScreenshots = [
   {
@@ -129,51 +129,133 @@ const projectScreenshots = [
 const cybersecurityTools = [
   {
     name: "Kali Linux",
+    slug: "kalilinux",
+    category: "Penetration testing",
     use: "Security lab environment",
     status: "Hands-on",
-    image: "/cybersecurity/kali-linux.png",
     description:
-      "Used as a penetration testing and cybersecurity lab environment for hands-on exercises, command-line practice, networking, and security tools.",
+      "Practicing command-line workflows, vulnerability assessment, and security testing in authorized lab environments.",
+    skills: ["Linux CLI", "Security Labs", "Reconnaissance"],
   },
   {
     name: "Burp Suite",
+    slug: "burpsuite",
+    category: "Application security",
     use: "Web application security testing",
     status: "Learning",
-    image: "/cybersecurity/burp-suite.png",
     description:
-      "Used while learning web application testing workflows such as intercepting requests, inspecting HTTP traffic, and experimenting with proxy-based testing.",
+      "Exploring web security through HTTP request inspection and proxy-based testing in controlled environments.",
+    skills: ["HTTP Inspection", "Proxy Testing", "Web Security"],
   },
   {
     name: "Wireshark",
+    slug: "wireshark",
+    category: "Network security",
     use: "Packet capture and traffic analysis",
     status: "Hands-on",
-    image: "/cybersecurity/wireshark.png",
     description:
-      "Used for packet capture and network traffic inspection to better understand protocols, requests, responses, and suspicious network behavior.",
+      "Capturing and inspecting network traffic to understand protocols, requests, responses, and suspicious behavior.",
+    skills: ["Packet Analysis", "Network Protocols", "Traffic Inspection"],
   },
   {
     name: "SQLmap",
-    use: "Automated SQL injection testing",
+    slug: "sqlmap",
+    category: "Application security",
+    use: "SQL injection testing",
     status: "Learning",
-    image: "/cybersecurity/sqlmap.png",
     description:
-      "Used in controlled lab environments while learning how automated SQL injection testing works and how vulnerable parameters can be identified and assessed.",
-  },
-  {
-    name: "Ubuntu",
-    use: "Linux environment and command-line practice",
-    status: "Hands-on",
-    image: "/cybersecurity/ubuntu.png",
-    description:
-      "Used as a Linux environment for command-line practice, development tasks, networking exercises, and general system administration learning.",
+      "Learning how vulnerable parameters are identified and assessed through automated testing in authorized labs.",
+    skills: ["Input Validation", "SQL Injection Awareness", "Vulnerability Assessment"],
   },
   {
     name: "PicoCTF",
-    use: "CTF challenges and security problem-solving",
+    slug: "picoctf",
+    category: "Security labs",
+    use: "Capture-the-flag challenges",
     status: "Practice",
-    image: "/cybersecurity/picoctf.png",
     description:
-      "Used for capture-the-flag challenges covering web exploitation, cryptography, forensics, networking, and general security problem-solving.",
+      "Solving controlled cybersecurity challenges covering web security, cryptography, forensics, and networking.",
+    skills: ["Cryptography", "Forensics", "Security Problem-Solving"],
+  },
+  {
+    name: "Nmap",
+    slug: "nmap",
+    category: "Network security",
+    use: "Network discovery and inventory",
+    status: "Learning",
+    description: "Exploring network discovery, service identification, and asset inventory in authorized lab networks.",
+    skills: ["Network Discovery", "Service Identification"],
+  },
+  {
+    name: "Netcat",
+    slug: "netcat",
+    category: "Networking",
+    use: "Connectivity and protocol testing",
+    status: "Learning",
+    description: "Practicing TCP and UDP connectivity checks and understanding how network services communicate in isolated labs.",
+    skills: ["TCP/IP", "Connectivity Testing"],
+  },
+  {
+    name: "Gobuster",
+    slug: "gobuster",
+    category: "Application security",
+    use: "Web content discovery",
+    status: "Learning",
+    description: "Learning about web application surface discovery and the importance of securing exposed resources in controlled environments.",
+    skills: ["Web Discovery", "Application Security"],
+  },
+  {
+    name: "Hydra",
+    slug: "hydra",
+    category: "Authentication security",
+    use: "Password resilience testing",
+    status: "Learning",
+    description: "Studying authentication resilience and how rate limits, strong credentials, and lockout policies protect authorized test services.",
+    skills: ["Authentication", "Password Security"],
+  },
+  {
+    name: "John the Ripper",
+    slug: "johntheripper",
+    category: "Password security",
+    use: "Password hash auditing",
+    status: "Learning",
+    description: "Exploring password hash auditing with sample datasets and learning how secure password storage reduces credential risk.",
+    skills: ["Hashing", "Credential Security"],
+  },
+  {
+    name: "Metasploit",
+    slug: "metasploit",
+    category: "Penetration testing",
+    use: "Vulnerability validation",
+    status: "Learning",
+    description: "Studying vulnerability validation, remediation, and penetration-testing methodology in deliberately vulnerable lab systems.",
+    skills: ["Vulnerability Assessment", "Security Labs"],
+  },
+];
+
+
+const achievements = [
+  {
+    title: "ASEAN StarQuest Capture-the-Flag (CTF)",
+    shortTitle: "ASEAN StarQuest",
+    issuer: "National Cyber Security Agency (NCSA), Thailand",
+    date: "December 19, 2026",
+    type: "Participation",
+    preview: "/achievements/asean-ctf-2026.jpg",
+    original: "/achievements/asean-ctf-2026.pdf",
+    action: "View original PDF",
+    note: "",
+  },
+  {
+    title: "Tron Cup 2027 — Cyber Defense Exercise Qualifiers",
+    shortTitle: "Tron Cup 2027",
+    issuer: "Philippine Army · Office of the Assistant Chief of Staff for C4S, G6",
+    date: "November 26–27, 2026",
+    type: "Participation",
+    preview: "/achievements/tron-cup-preview.webp",
+    original: "/achievements/tron-cup-original.png",
+    action: "View original photo",
+    note: "AI-enhanced preview; original photograph available.",
   },
 ];
 
@@ -186,6 +268,26 @@ const certifications = [
     description:
       "Foundational knowledge of cybersecurity concepts, online threats, privacy, and safe digital practices.",
     url: "https://www.credly.com/badges/e4c4f82d-4646-4823-8dd9-908a613387d7/public_url",
+    linkLabel: "Verify credential",
+  },
+  {
+    title: "Ethical Hacker",
+    issuer: "Cisco",
+    date: "October 21, 2026",
+    badge: "https://images.credly.com/size/340x340/images/242902b5-f527-42ad-865e-977c9e1b5b58/image.png",
+    description:
+      "Hands-on training in ethical hacking, vulnerability assessment, penetration testing, security reporting, and mitigation strategies.",
+    url: "https://www.credly.com/badges/d1a69a35-4a49-48da-a08d-b913c691ca22/public_url",
+    linkLabel: "Verify credential",
+  },
+  {
+    title: "Cyber Threat Management",
+    issuer: "Cisco",
+    date: "October 16, 2026",
+    badge: "https://images.credly.com/size/340x340/images/5d5ac32b-d239-42b8-9665-8a921dc3ab47/image.png",
+    description:
+      "Training in cybersecurity governance, vulnerability assessment, risk management, security controls, and incident response.",
+    url: "https://www.credly.com/badges/e6173bef-eea6-490b-b0c3-2a117737ec20/public_url",
     linkLabel: "Verify credential",
   },
   {
@@ -264,6 +366,37 @@ const reveal = {
   transition: { duration: 0.55 },
 };
 
+function LogoButton({ name, slug, selected, onSelect, fallback: Fallback = Code2 }) {
+  const brand = brandIcons[slug];
+
+  return (
+    <button
+      type="button"
+      className={`tech-logo-tile${selected ? " is-selected" : ""}`}
+      aria-pressed={selected}
+      title={name}
+      style={{
+        "--logo-brand": brand?.color || "#64748b",
+        "--logo-brand-dark": brand?.darkColor || "#c9d0da",
+      }}
+      onClick={onSelect}
+    >
+      <span className="tech-logo-mark" aria-hidden="true">
+        {brand?.image ? (
+          <img className={`tool-brand-image${slug === "picoctf" ? " is-round" : ""}`} src={brand.image} alt="" decoding="async" />
+        ) : brand ? (
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={brand.path} />
+          </svg>
+        ) : (
+          <Fallback size={29} strokeWidth={1.6} />
+        )}
+      </span>
+      <span className="tech-logo-name">{name}</span>
+    </button>
+  );
+}
+
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState("home");
@@ -272,7 +405,9 @@ function App() {
   const [projectDirection, setProjectDirection] = useState(1);
   const [projectPaused, setProjectPaused] = useState(false);
   const [cyberTool, setCyberTool] = useState(0);
-  const [cyberPaused, setCyberPaused] = useState(false);
+  const [activeAchievement, setActiveAchievement] = useState(0);
+  const [techCategory, setTechCategory] = useState("Frontend");
+  const [activeTech, setActiveTech] = useState("react");
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem("theme");
     if (saved === "light" || saved === "dark") return saved;
@@ -318,18 +453,6 @@ function App() {
 
     return () => window.clearInterval(timer);
   }, [projectPaused]);
-
-  useEffect(() => {
-    if (cyberPaused) return undefined;
-
-    const timer = window.setInterval(() => {
-      setCyberTool(
-        (currentTool) => (currentTool + 1) % cybersecurityTools.length,
-      );
-    }, 4500);
-
-    return () => window.clearInterval(timer);
-  }, [cyberPaused]);
 
   const loadPortfolioRatings = async () => {
     setRatingLoading(true);
@@ -460,15 +583,27 @@ function App() {
     );
   };
 
+  const visibleTech = techCategory === "All"
+    ? techStack
+    : techStack.filter((tool) => tool.category === techCategory);
+  const currentTech = techStack.find((tool) => tool.slug === activeTech) || techStack[0];
+  const currentCyberTool = cybersecurityTools[cyberTool];
+  const currentAchievement = achievements[activeAchievement];
+  const nextAchievementIndex = (activeAchievement + 1) % achievements.length;
+  const nextAchievement = achievements[nextAchievementIndex];
+
+  const selectTechCategory = (category) => {
+    setTechCategory(category);
+    const items = category === "All"
+      ? techStack
+      : techStack.filter((tool) => tool.category === category);
+    if (!items.some((tool) => tool.slug === activeTech)) {
+      setActiveTech(items[0].slug);
+    }
+  };
+
   return (
     <main className="portfolio-shell">
-      <style>{`
-        @media (max-width: 720px) {
-          .cyber-carousel {
-            align-items: stretch;
-          }
-        }
-      `}</style>
       <button
         type="button"
         className="theme-icon-toggle"
@@ -616,9 +751,9 @@ function App() {
           <div className="stats-row">
             {[
               ["4th", "YEAR BSIT"],
-              ["4", "SKILL AREAS"],
+              [String(techStack.length), "TECHNOLOGIES"],
               [String(certifications.length), "CREDENTIALS"],
-              ["5", "FEATURED PROJECTS"],
+              [String(projectScreenshots.length), "FEATURED PROJECTS"],
             ].map(([a, b]) => (
               <div className="stat" key={b}>
                 <strong>{a}</strong>
@@ -638,21 +773,24 @@ function App() {
 
           <motion.div {...reveal} className="two-column-copy">
             <p className="large-copy">
-              Building technology that is useful, secure, and accessible.
+              Building secure, reliable, and practical digital solutions.
             </p>
             <div className="body-copy">
               <p>
-                I&apos;m a Bachelor of Science in Information Technology student
-                at PHINMA Cagayan de Oro College with a strong interest in
-                full-stack development and cybersecurity.
+                I&apos;m a fourth-year BS Information Technology student at
+                PHINMA Cagayan de Oro College, focused on full-stack development
+                and cybersecurity.
               </p>
               <p>
-                My current toolkit includes Laravel, PHP, MySQL, HTML, CSS,
-                JavaScript, Bootstrap, Git, and responsive web development.
+                My experience includes developing web applications, REST APIs,
+                database-driven systems, and security monitoring solutions.
+                I&apos;m particularly interested in secure software development,
+                vulnerability assessment, and system architecture.
               </p>
               <p>
-                Outside development, I enjoy photography and exploring new tools
-                through personal projects and self-paced learning.
+                Outside technology, I enjoy photography, exploring new tools,
+                and continuously expanding my technical skills through personal
+                projects and hands-on learning.
               </p>
             </div>
           </motion.div>
@@ -674,31 +812,49 @@ function App() {
         <section id="skills" className="editorial-section">
           <motion.div {...reveal} className="section-heading">
             <span>02</span>
-            <h2>Technical Skills</h2>
+            <h2>Tech Stack</h2>
           </motion.div>
 
-          <div className="skill-list">
-            {skills.map(([title, Icon, description, tools], i) => (
-              <motion.article
-                {...reveal}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="skill-row"
-                key={title}
-              >
-                <div className="skill-index">0{i + 1}</div>
-                <div className="skill-title">
-                  <Icon size={20} />
-                  <h3>{title}</h3>
-                </div>
-                <p>{description}</p>
-                <div className="skill-tools">
-                  {tools.map((tool) => (
-                    <span key={tool}>{tool}</span>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
-          </div>
+          <motion.div {...reveal} className="tech-stack-showcase">
+            <div className="tech-category-tabs" role="group" aria-label="Technology categories">
+              {techCategories.map((category) => (
+                <button
+                  type="button"
+                  key={category}
+                  aria-pressed={techCategory === category}
+                  className={techCategory === category ? "is-selected" : ""}
+                  onClick={() => selectTechCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            <div className="tech-logo-grid" role="group" aria-label={`${techCategory} technologies`}>
+              {visibleTech.map((tool) => (
+                <LogoButton
+                  key={tool.slug}
+                  name={tool.name}
+                  slug={tool.slug}
+                  selected={activeTech === tool.slug}
+                  onSelect={() => setActiveTech(tool.slug)}
+                />
+              ))}
+            </div>
+
+            <div className="tech-selected-detail" aria-live="polite">
+              <div>
+                <span className="tech-detail-category">{currentTech.category}</span>
+                <h3>{currentTech.name}</h3>
+              </div>
+              <p>{currentTech.description}</p>
+            </div>
+
+            <div className="engineering-focus">
+              <span>Development practices</span>
+              <div>{engineeringFocus.map((item) => <span key={item}>{item}</span>)}</div>
+            </div>
+          </motion.div>
         </section>
 
         <section
@@ -822,123 +978,113 @@ function App() {
         <section id="cybersecurity" className="editorial-section cyber-section">
           <motion.div {...reveal} className="section-heading">
             <span>04</span>
-            <h2>Cybersecurity</h2>
+            <h2>Cybersec &amp; Networking</h2>
           </motion.div>
 
-          <motion.div
-            {...reveal}
-            className="cyber-carousel"
-            onMouseEnter={() => setCyberPaused(true)}
-            onMouseLeave={() => setCyberPaused(false)}
-          >
-            <div className="cyber-carousel-copy">
-              <span className="cyber-carousel-kicker">
-                Tools & Environments
-              </span>
+          <motion.div {...reveal} className="tech-stack-showcase security-tool-showcase">
+            <div className="tech-logo-grid security-logo-grid" role="group" aria-label="Cybersecurity tools">
+              {cybersecurityTools.map((tool, index) => (
+                <LogoButton
+                  key={tool.slug}
+                  name={tool.name}
+                  slug={tool.slug}
+                  selected={cyberTool === index}
+                  onSelect={() => setCyberTool(index)}
+                />
+              ))}
+            </div>
 
-              <div className="cyber-copy-viewport">
-                <motion.div
-                  className="cyber-dynamic-copy"
-                  key={`copy-${cyberTool}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.4,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
+            <div className="tech-selected-detail" aria-live="polite">
+              <div>
+                <span className="tech-detail-category">{currentCyberTool.category} · {currentCyberTool.status}</span>
+                <h3>{currentCyberTool.name}</h3>
+              </div>
+              <p>{currentCyberTool.description}</p>
+            </div>
+
+            <div className="engineering-focus">
+              <span>Security focus</span>
+              <div>{securityFocus.map((item) => <span key={item}>{item}</span>)}</div>
+            </div>
+          </motion.div>
+
+        </section>
+
+        <section id="achievements" className="editorial-section achievement-section">
+          <motion.div {...reveal} className="section-heading">
+            <span>05</span>
+            <h2>Achievements</h2>
+          </motion.div>
+
+          <motion.div {...reveal} className="achievement-deck">
+            <div className="achievement-deck-visual">
+              <div className="achievement-deck-stage">
+                {achievements.length > 1 && (
+                  <button
+                    key={nextAchievement.title}
+                    type="button"
+                    className="achievement-deck-back"
+                    aria-label={`Show ${nextAchievement.title}`}
+                    onClick={() => setActiveAchievement(nextAchievementIndex)}
+                  >
+                    <img src={nextAchievement.preview} alt="" loading="lazy" decoding="async" />
+                  </button>
+                )}
+                <a
+                  key={currentAchievement.title}
+                  className="achievement-deck-front"
+                  href={currentAchievement.original}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open original certificate for ${currentAchievement.title}`}
                 >
-                  <div className="cyber-carousel-meta">
-                    <span>
-                      {String(cyberTool + 1).padStart(2, "0")} /{" "}
-                      {String(cybersecurityTools.length).padStart(2, "0")}
-                    </span>
-                    <span className="cyber-carousel-status">
-                      {cybersecurityTools[cyberTool].status}
-                    </span>
-                  </div>
-
-                  <h3>{cybersecurityTools[cyberTool].name}</h3>
-
-                  <p className="cyber-carousel-use">
-                    {cybersecurityTools[cyberTool].use}
-                  </p>
-
-                  <p className="cyber-carousel-description">
-                    {cybersecurityTools[cyberTool].description}
-                  </p>
-                </motion.div>
-              </div>
-
-              <div
-                className="cyber-carousel-progress"
-                aria-label="Cybersecurity tools"
-              >
-                {cybersecurityTools.map((tool, index) => (
-                  <button
-                    type="button"
-                    key={tool.name}
-                    className={index === cyberTool ? "active" : ""}
-                    onClick={() => setCyberTool(index)}
-                    aria-label={`Show ${tool.name}`}
-                    title={tool.name}
-                  >
-                    <span />
-                  </button>
-                ))}
-              </div>
-
-              <div className="cyber-tool-tabs">
-                {cybersecurityTools.map((tool, index) => (
-                  <button
-                    type="button"
-                    key={tool.name}
-                    className={index === cyberTool ? "active" : ""}
-                    onClick={() => setCyberTool(index)}
-                  >
-                    {tool.name}
-                  </button>
-                ))}
+                  <img
+                    src={currentAchievement.preview}
+                    alt={`Participation certificate for ${currentAchievement.title}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="achievement-deck-expand" aria-hidden="true">
+                    <ArrowUpRight size={17} />
+                  </span>
+                </a>
               </div>
             </div>
 
-            <div className="cyber-carousel-visual">
-              <div className="cyber-dot-field" />
-
-              <div className="cyber-image-viewport">
-                <motion.div
-                  key={`image-${cyberTool}`}
-                  initial={{ opacity: 0, scale: 0.992 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{
-                    duration: 0.45,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="cyber-image-frame"
+            <div className="achievement-deck-info">
+              <div className="achievement-deck-meta">
+                <span>{currentAchievement.type}</span>
+                <span>{currentAchievement.date}</span>
+              </div>
+              <div key={currentAchievement.title} className="achievement-deck-copy" aria-live="polite">
+                <h3>{currentAchievement.title}</h3>
+                <p>{currentAchievement.issuer}</p>
+                {currentAchievement.note && (
+                  <p className="achievement-deck-note">{currentAchievement.note}</p>
+                )}
+                <a
+                  className="achievement-deck-original"
+                  href={currentAchievement.original}
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  <img
-                    src={cybersecurityTools[cyberTool].image}
-                    alt={`${cybersecurityTools[cyberTool].name} hands-on environment`}
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
-                      const fallback = event.currentTarget.nextElementSibling;
-                      if (fallback) fallback.style.display = "grid";
-                    }}
-                  />
-
-                  <div className="cyber-image-placeholder">
-                    <Terminal size={26} />
-                    <strong>{cybersecurityTools[cyberTool].name}</strong>
-                    <span>
-                      Add image to
-                      <code>{cybersecurityTools[cyberTool].image}</code>
-                    </span>
-                  </div>
-                </motion.div>
+                  {currentAchievement.action} <ArrowUpRight size={16} />
+                </a>
               </div>
+            </div>
 
-              <div className="cyber-carousel-caption">
-                <span>Hands-on cybersecurity learning</span>
-              </div>
+            <div className="achievement-pagination" role="group" aria-label="Select achievement">
+              {achievements.map((achievement, index) => (
+                <button
+                  key={achievement.title}
+                  type="button"
+                  onClick={() => setActiveAchievement(index)}
+                  className={index === activeAchievement ? "active" : ""}
+                  aria-pressed={index === activeAchievement}
+                  aria-label={`Show ${achievement.title}`}
+                  title={achievement.shortTitle}
+                />
+              ))}
             </div>
           </motion.div>
         </section>
@@ -951,7 +1097,7 @@ function App() {
             {...reveal}
             className="section-heading credential-heading"
           >
-            <span>05</span>
+            <span>06</span>
             <h2>Credentials</h2>
 
             <div className="credential-top-action">
