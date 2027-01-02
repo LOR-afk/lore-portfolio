@@ -1399,8 +1399,8 @@ function App() {
         </section>
 
         <footer>
-          <span>© 2026 Lore Lindell Tamayo</span>
-          <span>Built with React + Vite</span>
+          <span>© 2027 Lore Lindell Tamayo</span>
+          <span>Built with Passion</span>
         </footer>
       </div>
     </main>
